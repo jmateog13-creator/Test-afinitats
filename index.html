@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test d'Orientació Acadèmica – 3C</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --pg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --ag: linear-gradient(135deg, #F59E0B, #EF4444);
+            --bg: #F5F3FF;
+            --white: #fff;
+            --gray: #9CA3AF;
+            --dark: #1F2937;
+        }
+
+        body { font-family: 'Nunito', 'Segoe UI', sans-serif; background: var(--bg); color: var(--dark); }
+
+        /* ── HERO ── */
+        .hero {
+            background: var(--pg);
+            padding: 72px 20px 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 100%; height: 65px;
+            background: var(--bg);
+            clip-path: ellipse(55% 100% at 50% 100%);
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,.2);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: .85em;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+        .hero h1 {
+            font-size: 3.3em;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+        .hero h1 .hl {
+            background: var(--ag);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.15em;
+            color: rgba(255,255,255,.88);
+            max-width: 520px;
+            margin: 0 auto 42px;
+            line-height: 1.65;
+        }
+        .btn-cta {
+            display: inline-block;
+            background: var(--ag);
+            color: #fff;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.15em;
+            font-weight: 800;
+            padding: 18px 55px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 28px rgba(0,0,0,.25);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 14px 38px rgba(0,0,0,.3); }
+
+        .floaters { margin-top: 46px; display: flex; justify-content: center; gap: 22px; font-size: 2.2em; }
+        .floaters span { display: inline-block; animation: fl 3s ease-in-out infinite; }
+        .floaters span:nth-child(2) { animation-delay: .4s; }
+        .floaters span:nth-child(3) { animation-delay: .8s; }
+        .floaters span:nth-child(4) { animation-delay: 1.2s; }
+        .floaters span:nth-child(5) { animation-delay: 1.6s; }
+        @keyframes fl { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+        /* ── LANDING BODY ── */
+        .lb { max-width: 880px; margin: 0 auto; padding: 62px 20px 80px; }
+        .sec-title { font-size: 1.75em; font-weight: 900; text-align: center; margin-bottom: 36px; }
+
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; margin-bottom: 70px; }
+        .step { background: var(--white); border-radius: 20px; padding: 32px 26px; text-align: center; box-shadow: 0 4px 22px rgba(0,0,0,.06); transition: transform .2s; }
+        .step:hover { transform: translateY(-5px); }
+        .step-n { width: 52px; height: 52px; background: var(--pg); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5em; font-weight: 900; margin: 0 auto 16px; }
+        .step h3 { font-size: 1.05em; font-weight: 800; margin-bottom: 8px; }
+        .step p  { font-size: .88em; color: var(--gray); line-height: 1.55; }
+
+        .col-label { font-size: .9em; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); margin: 28px 0 14px; }
+        .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 11px; margin-bottom: 14px; }
+        .chip { display: flex; align-items: center; gap: 9px; background: var(--white); border-radius: 13px; padding: 12px 15px; font-size: .87em; font-weight: 700; box-shadow: 0 2px 10px rgba(0,0,0,.05); border-left: 4px solid; }
+
+        .cta-bot { text-align: center; margin-top: 50px; }
+
+        /* ── QUIZ ── */
+        #quiz { min-height: 100vh; display: flex; flex-direction: column; }
+        .quiz-top { background: var(--pg); padding: 16px 24px 0; }
+        .quiz-bar { display: flex; justify-content: space-between; align-items: center; color: #fff; padding-bottom: 14px; }
+        .quiz-bar .logo { font-weight: 900; font-size: 1.05em; }
+        .quiz-bar .counter { font-weight: 700; font-size: .95em; opacity: .9; }
+        .prog-wrap { height: 6px; background: rgba(255,255,255,.2); }
+        .prog { height: 100%; background: var(--ag); transition: width .4s ease; }
+
+        .quiz-body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 30px 18px; }
+
+        .qcard {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px 36px;
+            max-width: 680px;
+            width: 100%;
+            box-shadow: 0 10px 45px rgba(0,0,0,.08);
+        }
+        @keyframes sfwd { from { opacity:0; transform: translateX(38px); } to { opacity:1; transform: translateX(0); } }
+        @keyframes sbck { from { opacity:0; transform: translateX(-38px); } to { opacity:1; transform: translateX(0); } }
+        .anim-fwd { animation: sfwd .3s ease; }
+        .anim-bck { animation: sbck .3s ease; }
+
+        .cat-tag { display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border-radius: 50px; font-size: .8em; font-weight: 800; color: #fff; margin-bottom: 22px; }
+        .q-text { font-size: 1.3em; font-weight: 800; line-height: 1.45; margin-bottom: 28px; }
+        .r-labels { display: flex; justify-content: space-between; font-size: .78em; color: var(--gray); font-weight: 700; margin-bottom: 10px; }
+        .r-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 34px; }
+        .rb {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            border: 3px solid #E5E7EB;
+            background: var(--white);
+            font-size: 1.25em; font-weight: 900;
+            cursor: pointer;
+            transition: all .18s;
+            color: var(--gray);
+            font-family: 'Nunito', sans-serif;
+        }
+        .rb:hover { border-color: #A78BFA; color: #7C3AED; transform: scale(1.1); }
+        .rb.on { background: var(--pg); border-color: transparent; color: #fff; transform: scale(1.18); box-shadow: 0 4px 16px rgba(118,75,162,.45); }
+
+        .qnav { display: flex; gap: 12px; }
+        .btn-p, .btn-n { flex: 1; padding: 14px; border-radius: 14px; border: none; font-family: 'Nunito', sans-serif; font-size: 1em; font-weight: 800; cursor: pointer; transition: all .2s; }
+        .btn-p { background: #F3F4F6; color: var(--gray); }
+        .btn-p:hover { background: #E5E7EB; }
+        .btn-n { background: var(--pg); color: #fff; box-shadow: 0 4px 16px rgba(118,75,162,.3); }
+        .btn-n:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(118,75,162,.4); }
+        .btn-n:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* ── RESULTS ── */
+        #results { min-height: 100vh; }
+        .res-hero { background: var(--pg); padding: 56px 20px 65px; text-align: center; color: #fff; position: relative; overflow: hidden; }
+        .res-hero::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 55px; background: var(--bg); clip-path: ellipse(55% 100% at 50% 100%); }
+        .res-hero h1 { font-size: 2.3em; font-weight: 900; margin-bottom: 10px; }
+        .res-hero p { opacity: .88; font-size: 1.05em; }
+
+        .res-body { max-width: 780px; margin: 0 auto; padding: 44px 20px 70px; }
+        .rc { background: var(--white); border-radius: 22px; padding: 30px 28px; margin-bottom: 22px; box-shadow: 0 5px 24px rgba(0,0,0,.06); }
+        .rc-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+        .rc-head .ico { font-size: 2.4em; }
+        .rc-head .ttl { font-size: 1.1em; font-weight: 900; }
+        .rc-head .sub { font-size: .82em; color: var(--gray); font-weight: 600; }
+        .opt-card { text-align: center; padding: 36px 28px; }
+        .opt-label { font-size: .8em; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray); margin-bottom: 14px; }
+        .opt-icon { font-size: 3em; margin-bottom: 12px; }
+        .opt-name { font-size: 1.55em; font-weight: 900; background: var(--pg); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.3; }
+
+        .btn-retry { width: 100%; padding: 18px; border-radius: 50px; border: none; font-family: 'Nunito', sans-serif; font-size: 1.05em; font-weight: 800; cursor: pointer; background: var(--pg); color: #fff; box-shadow: 0 6px 20px rgba(118,75,162,.3); transition: all .2s; margin-top: 14px; }
+        .btn-retry:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(118,75,162,.4); }
+
+        /* ── CONFETTI ── */
+        .cf-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+        .cf { position: absolute; top: -14px; border-radius: 3px; animation: cfall linear forwards; }
+        @keyframes cfall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.1em; }
+            .rb { width: 46px; height: 46px; font-size: 1.05em; }
+            .q-text { font-size: 1.1em; }
+            .qcard { padding: 28px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════════ LANDING ══════════ -->
+<section id="landing">
+    <div class="hero">
+        <div class="hero-badge">Grup 3C · 4t d'ESO</div>
+        <h1>Quin camí<br>és el <span class="hl">teu?</span> 🚀</h1>
+        <p>Respon 30 preguntes i descobreix quina via acadèmica encaixa millor amb la teva personalitat i interessos.</p>
+        <button class="btn-cta" onclick="startQuiz()">Comença el test ✨</button>
+        <div class="floaters">
+            <span>🔬</span><span>💻</span><span>🎨</span><span>🍳</span><span>📚</span>
+        </div>
+    </div>
+
+    <div class="lb">
+        <p class="sec-title">Com funciona? 🤔</p>
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <h3>Respon les preguntes</h3>
+                <p>Valora del 1 al 5 com t'identifiques amb cada afirmació. No hi ha respostes bones ni dolentes!</p>
+            </div>
+            <div class="step">
+                <div class="step-n">2</div>
+                <h3>Analitzem el teu perfil</h3>
+                <p>El test compara les teves respostes amb 12 camins: 5 modalitats de Batxillerat i 7 Cicles Formatius (FP).</p>
+            </div>
+            <div class="step">
+                <div class="step-n">3</div>
+                <h3>Descobreix la teva via</h3>
+                <p>Rebràs una recomanació personalitzada de Batxillerat i les teves millors opcions de FP.</p>
+            </div>
+        </div>
+
+        <p class="sec-title">Quines vies analitzem? 🗺️</p>
+        <p class="col-label">🎓 Batxillerat</p>
+        <div class="chips">
+            <div class="chip" style="border-color:#10B981"><span>🔬</span> Ciències (Biosanitari)</div>
+            <div class="chip" style="border-color:#3B82F6"><span>⚙️</span> Tecnològic</div>
+            <div class="chip" style="border-color:#F59E0B"><span>📊</span> Ciències Socials</div>
+            <div class="chip" style="border-color:#8B5CF6"><span>📚</span> Humanitats</div>
+            <div class="chip" style="border-color:#EC4899"><span>🎨</span> Artístic</div>
+        </div>
+        <p class="col-label">🛠️ Cicles Formatius (FP)</p>
+        <div class="chips">
+            <div class="chip" style="border-color:#06B6D4"><span>💻</span> Informàtica</div>
+            <div class="chip" style="border-color:#6B7280"><span>🔧</span> Mecànica</div>
+            <div class="chip" style="border-color:#EAB308"><span>⚡</span> Electricitat</div>
+            <div class="chip" style="border-color:#EF4444"><span>🍳</span> Hostaleria</div>
+            <div class="chip" style="border-color:#14B8A6"><span>🩺</span> Sanitat</div>
+            <div class="chip" style="border-color:#D946EF"><span>🎬</span> Imatge i So</div>
+            <div class="chip" style="border-color:#6366F1"><span>📋</span> Administració</div>
+        </div>
+
+        <div class="cta-bot">
+            <button class="btn-cta" onclick="startQuiz()">Estic llest/a – Comença! 🎯</button>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ QUIZ ══════════ -->
+<section id="quiz" style="display:none">
+    <div class="quiz-top">
+        <div class="quiz-bar">
+            <span class="logo">🧭 Test d'Orientació</span>
+            <span class="counter" id="counter">Pregunta 1 de 20</span>
+        </div>
+        <div class="prog-wrap"><div class="prog" id="prog" style="width:5%"></div></div>
+    </div>
+    <div class="quiz-body">
+        <div id="qwrap"></div>
+    </div>
+</section>
+
+<!-- ══════════ RESULTS ══════════ -->
+<section id="results" style="display:none">
+    <div class="res-hero">
+        <div style="font-size:3em;margin-bottom:14px">🎉</div>
+        <h1>Els teus resultats!</h1>
+        <p>Aquí tens les vies que millor encaixen amb el teu perfil</p>
+    </div>
+    <div class="res-body">
+        <p style="text-align:center;color:#6B7280;font-weight:700;font-size:.95em;margin-bottom:24px">Aquí tens les teves dues millors opcions 👇</p>
+
+        <div class="rc opt-card">
+            <div class="opt-label">Opció 1 · Batxillerat</div>
+            <div class="opt-icon" id="bachIcon">🎓</div>
+            <div class="opt-name" id="bachResult">—</div>
+        </div>
+
+        <div class="rc opt-card">
+            <div class="opt-label">Opció 2 · Cicle Formatiu (FP)</div>
+            <div class="opt-icon" id="fpIcon">🛠️</div>
+            <div class="opt-name" id="fpResult">—</div>
+        </div>
+
+        <button class="btn-retry" onclick="resetQuiz()">🔄 Tornar a fer el test</button>
+    </div>
+</section>
+
+<script>
+    const catInfo = {
+        bach_ciencias:    { icon:"🔬", label:"Ciències",        color:"#10B981", full:"Batxillerat de Ciències (Biosanitari)" },
+        bach_tecnologico: { icon:"⚙️",  label:"Tecnologia",      color:"#3B82F6", full:"Batxillerat Tecnològic" },
+        bach_social:      { icon:"📊", label:"Ciències Socials", color:"#F59E0B", full:"Batxillerat de Ciències Socials" },
+        bach_humanistico: { icon:"📚", label:"Humanitats",       color:"#8B5CF6", full:"Batxillerat d'Humanitats" },
+        bach_artistico:   { icon:"🎨", label:"Arts",             color:"#EC4899", full:"Batxillerat Artístic (Música i Arts Visuals)" },
+        fp_informatica:   { icon:"💻", label:"Informàtica",      color:"#06B6D4", full:"Cicle d'Informàtica i Comunicacions" },
+        fp_mecanica:      { icon:"🔧", label:"Mecànica",         color:"#6B7280", full:"Cicle d'Automoció o Fabricació Mecànica" },
+        fp_electricidad:  { icon:"⚡", label:"Electricitat",     color:"#EAB308", full:"Cicle d'Electricitat i Electrònica" },
+        fp_cocina:        { icon:"🍳", label:"Hostaleria",       color:"#EF4444", full:"Cicle d'Hostaleria i Turisme" },
+        fp_sanidad:       { icon:"🩺", label:"Sanitat",          color:"#14B8A6", full:"Cicle de Sanitat (Infermeria, Farmàcia...)" },
+        fp_imagen_sonido: { icon:"🎬", label:"Imatge i So",      color:"#D946EF", full:"Cicle d'Imatge i So" },
+        fp_administracion:{ icon:"📋", label:"Administració",    color:"#6366F1", full:"Cicle d'Administració i Gestió" },
+    };
+
+    const questions = [
+        { text: "M'agrada la biologia, la salut i entendre com funciona el cos humà.", cat: "bach_ciencias" },
+        { text: "Se'm donen bé les mates i la física.", cat: "bach_tecnologico" },
+        { text: "M'interessa com funcionen els diners, les empreses i l'economia.", cat: "bach_social" },
+        { text: "M'agrada llegir, la història i parlar sobre filosofia.", cat: "bach_humanistico" },
+        { text: "M'encanta dibuixar, fer música, pintar o dissenyar coses.", cat: "bach_artistico" },
+        { text: "Voldria aprendre a programar apps, webs o videojocs.", cat: "fp_informatica" },
+        { text: "M'agrada arreglar coses: motors, cotxes o màquines.", cat: "fp_mecanica" },
+        { text: "M'interessen els circuits, les instal·lacions elèctriques i l'electrònica.", cat: "fp_electricidad" },
+        { text: "M'encanta cuinar i m'imagino treballant en un restaurant o hotel.", cat: "fp_cocina" },
+        { text: "M'agradaria ajudar persones malaltes o treballar en un hospital.", cat: "fp_sanidad" },
+        { text: "M'encanta gravar vídeos, editar i tot el món del so i la imatge.", cat: "fp_imagen_sonido" },
+        { text: "Soc molt organitzat/da i m'agrada tenir-ho tot planificat i controlat.", cat: "fp_administracion" },
+        { text: "M'agradaria fer pràctiques de laboratori: química, microscopis i experiments.", cat: "bach_ciencias" },
+        { text: "M'atrauen la robòtica, l'enginyeria i la impressió 3D.", cat: "bach_tecnologico" },
+        { text: "M'interessa el màrqueting, la publicitat o el dret.", cat: "bach_social" },
+        { text: "M'agrada escriure, debatre idees i analitzar la societat.", cat: "bach_humanistico" },
+        { text: "Tocar un instrument o crear art digital és el meu hobby favorit.", cat: "bach_artistico" },
+        { text: "Se'm dóna bé l'Excel i m'agrada organitzar i coordinar equips.", cat: "fp_administracion" },
+        { text: "M'atrauen la ciberseguretat, la IA i el món de la tecnologia.", cat: "fp_informatica" },
+        { text: "M'interessa la nutrició, l'esport i el benestar de la gent.", cat: "fp_sanidad" },
+        { text: "M'agradarien les assignatures de Biologia i Química.", cat: "bach_ciencias" },
+        { text: "M'agradaria estudiar com es construeixen ponts, edificis o màquines.", cat: "bach_tecnologico" },
+        { text: "M'agrada analitzar per què la societat funciona com funciona.", cat: "bach_social" },
+        { text: "M'interessa aprendre sobre cultures, religions i civilitzacions antigues.", cat: "bach_humanistico" },
+        { text: "M'agradaria estudiar en una escola d'art, música o disseny.", cat: "bach_artistico" },
+        { text: "M'agradaria arreglar ordinadors o configurar xarxes i servidors.", cat: "fp_informatica" },
+        { text: "M'agradaria treballar en un taller mecànic o en una fàbrica.", cat: "fp_mecanica" },
+        { text: "M'agradaria instal·lar plaques solars o sistemes elèctrics en edificis.", cat: "fp_electricidad" },
+        { text: "M'interessa la pastisseria, crear menús i atendre clients.", cat: "fp_cocina" },
+        { text: "M'agradaria treballar en una productora, en ràdio o en televisió.", cat: "fp_imagen_sonido" },
+    ];
+
+    let cur = 0;
+    let answers = new Array(questions.length).fill(null);
+    let dir = 1;
+
+    function startQuiz() {
+        document.getElementById('landing').style.display = 'none';
+        document.getElementById('quiz').style.display = 'flex';
+        render(0);
+    }
+
+    function render(idx) {
+        const q = questions[idx];
+        const info = catInfo[q.cat];
+        const ans = answers[idx];
+
+        document.getElementById('counter').textContent = `Pregunta ${idx + 1} de ${questions.length}`;
+        document.getElementById('prog').style.width = `${((idx + 1) / questions.length) * 100}%`;
+
+        const btns = [1,2,3,4,5].map(v =>
+            `<button class="rb ${ans === v ? 'on' : ''}" onclick="pick(${v})">${v}</button>`
+        ).join('');
+
+        const wrap = document.getElementById('qwrap');
+        const card = document.createElement('div');
+        card.className = 'qcard ' + (dir < 0 ? 'anim-bck' : 'anim-fwd');
+        card.innerHTML = `
+            <div class="q-text">${idx + 1}. ${q.text}</div>
+            <div class="r-labels"><span>1 · Gens</span><span>5 · M'encanta</span></div>
+            <div class="r-row">${btns}</div>
+            <div class="qnav">
+                <button class="btn-p" onclick="prev()" ${idx === 0 ? 'style="visibility:hidden"' : ''}>← Anterior</button>
+                <button class="btn-n" id="btnN" onclick="next()" ${ans === null ? 'disabled' : ''}>
+                    ${idx === questions.length - 1 ? 'Veure resultats 🎉' : 'Següent →'}
+                </button>
+            </div>
+        `;
+        wrap.innerHTML = '';
+        wrap.appendChild(card);
+    }
+
+    function pick(val) {
+        answers[cur] = val;
+        render(cur);
+    }
+
+    function next() {
+        if (answers[cur] === null) return;
+        dir = 1;
+        if (cur < questions.length - 1) { cur++; render(cur); }
+        else showResults();
+    }
+
+    function prev() {
+        if (cur > 0) { dir = -1; cur--; render(cur); }
+    }
+
+    function showResults() {
+        document.getElementById('quiz').style.display = 'none';
+        document.getElementById('results').style.display = 'block';
+
+        const scores = {}, counts = {};
+        for (const cat of Object.keys(catInfo)) { scores[cat] = 0; counts[cat] = 0; }
+
+        questions.forEach((q, i) => {
+            if (answers[i] !== null) { scores[q.cat] += answers[i]; counts[q.cat]++; }
+        });
+
+        const bach = [], fp = [];
+        for (const [cat, score] of Object.entries(scores)) {
+            const avg = counts[cat] > 0 ? score / counts[cat] : 0;
+            const e = { cat, avg, ...catInfo[cat] };
+            cat.startsWith('bach_') ? bach.push(e) : fp.push(e);
+        }
+        bach.sort((a, b) => b.avg - a.avg);
+        fp.sort((a, b) => b.avg - a.avg);
+
+        document.getElementById('bachIcon').textContent = bach[0].icon;
+        document.getElementById('bachResult').textContent = bach[0].full;
+        document.getElementById('fpIcon').textContent = fp[0].icon;
+        document.getElementById('fpResult').textContent = fp[0].full;
+
+        confetti();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+        cur = 0; dir = 1;
+        answers = new Array(questions.length).fill(null);
+        document.getElementById('results').style.display = 'none';
+        document.getElementById('landing').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function confetti() {
+        const wrap = document.createElement('div');
+        wrap.className = 'cf-wrap';
+        document.body.appendChild(wrap);
+        const cols = ['#667eea','#764ba2','#F59E0B','#EF4444','#10B981','#EC4899','#06B6D4'];
+        for (let i = 0; i < 90; i++) {
+            const p = document.createElement('div');
+            p.className = 'cf';
+            p.style.cssText = `
+                left:${Math.random()*100}vw;
+                width:${Math.random()*9+5}px;
+                height:${Math.random()*9+5}px;
+                background:${cols[Math.floor(Math.random()*cols.length)]};
+                animation-duration:${Math.random()*2.5+2}s;
+                animation-delay:${Math.random()*1.5}s;
+                border-radius:${Math.random()>.5?'50%':'3px'};
+            `;
+            wrap.appendChild(p);
+        }
+        setTimeout(() => wrap.remove(), 5500);
+    }
+</script>
+</body>
+</html>
